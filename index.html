@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Se Eu Fosse Deus - Prioridades Profissionais</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #0a192f 0%, #1f4068 100%);
+      color: #e6f1ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 32, 56, 0.85);
+      backdrop-filter: saturate(180%) blur(10px);
+      padding: 1rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+    header .logo {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: 0.15em;
+      color: #64ffda;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    nav ul li {
+      font-weight: 500;
+      font-size: 1rem;
+      position: relative;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    nav ul li:hover {
+      color: #64ffda;
+    }
+    main {
+      flex-grow: 1;
+      padding: 6rem 3rem 4rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    main h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 3.6rem;
+      margin-bottom: 0.25rem;
+      color: #e6f1ff;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(100,255,218,0.4);
+    }
+    main p.subtitle {
+      max-width: 480px;
+      margin: 0 auto 3rem auto;
+      font-size: 1.25rem;
+      font-style: italic;
+      font-weight: 400;
+      color: #a0b8c1;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .priorities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 2.5rem;
+    }
+    .priority-card {
+      background: #112240;
+      border-radius: 14px;
+      box-shadow:
+        0 4px 8px rgba(100, 255, 218, 0.12),
+        0 8px 24px rgba(0, 0, 0, 0.9);
+      padding: 2rem 2.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      outline-offset: 2px;
+    }
+    .priority-card:hover,
+    .priority-card:focus {
+      transform: translateY(-8px);
+      box-shadow:
+        0 8px 16px rgba(100, 255, 218, 0.3),
+        0 12px 32px rgba(0, 0, 0, 0.8);
+      outline: 2px solid #64ffda;
+    }
+    .priority-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      fill: #64ffda;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+      margin-top: 4px;
+    }
+    .priority-text {
+      font-size: 1.125rem;
+      color: #ccd6f6;
+      line-height: 1.5;
+      font-weight: 500;
+      user-select: none;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem 3rem;
+      font-size: 0.9rem;
+      color: #64ffda;
+      background: #0a192f;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+      box-shadow: inset 0 1px 0 rgba(255 255 255 / 0.1);
+    }
+    @media (max-width: 440px) {
+      main h1 {
+        font-size: 2.8rem;
+      }
+      main p.subtitle {
+        font-size: 1.1rem;
+      }
+    }
+    /* Modal styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1500;
+      padding: 1rem;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal {
+      background: #112240;
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 8px 32px rgba(100,255,218,0.5);
+      color: #d4e9ff;
+      position: relative;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .modal h3 {
+      font-family: 'Poppins', sans-serif;
+      margin-top: 0;
+      color: #64ffda;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+    .modal p {
+      line-height: 1.6;
+      font-size: 1.125rem;
+      margin-bottom: 1rem;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: none;
+      color: #64ffda;
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+      transition: color 0.2s ease;
+    }
+    .modal-close:hover,
+    .modal-close:focus {
+      color: #aaffcc;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">DEUS</div>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="#prioridades">Prioridades</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Se Eu Fosse Deus</h1>
+    <p class="subtitle">Aqui estão as prioridades que eu teria, se eu fosse Deus — um guia para um mundo melhor, justo e harmonioso.</p>
+
+    <section id="prioridades" class="priorities-grid" aria-label="Lista de prioridades se eu fosse Deus">
+
+      <article class="priority-card" tabindex="0" data-title="Paz Mundial" data-content="Promover a paz mundial e a compreensão entre todos os povos, eliminando conflitos e fomentando o diálogo entre nações, culturas e crenças. Projetos: Conferências internacionais de paz, educação para a tolerância e iniciativas de mediação global.">
+        <svg class="priority-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 3.87 5.25 9.75 6.07 10.68.18.19.44.3.72.3s.54-.11.72-.3C13.75 18.75 19 12.87 19 9c0-3.87-3.13-7-7-7zm0 15c-1.58-1.57-5-5.88-5-8 0-2.76 2.24-5 5-5s5 2.24 5 5c0 2.12-3.42 6.43-5 8z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <p class="priority-text">Promover a paz mundial e a compreensão entre todos os povos.</p>
+      </article>
+
+      <article class="priority-card" tabindex="0" data-title="Saúde Universal" data-content="Garantir saúde e bem-estar para todos os seres vivos, com acesso universal a tratamentos médicos, prevenção de doenças e promoção de hábitos saudáveis. Projetos: Hospitais comunitários, campanhas de vacinação e pesquisa médica avançada.">
+        <svg class="priority-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M16 3H8c-1.1 0-2 .9-2 2v2H5v6h2v6h6v-6h2v-6h-1V5c0-1.1-.9-2-2-2zm-4 11h-2v4H8v-4H6v-4h2V7h2v3h2v4z"/>
+        </svg>
+        <p class="priority-text">Garantir saúde e bem-estar para todos os seres vivos.</p>
+      </article>
+
+      <article class="priority-card" tabindex="0" data-title="Sustentabilidade Ambiental" data-content="Proteger a natureza e garantir a sustentabilidade do planeta para as futuras gerações, combatendo o desmatamento, poluição e mudanças climáticas. Projetos: Reflorestamento, energias renováveis e proteção da biodiversidade.">
+        <svg class="priority-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 2C9.24 2 7 4.24 7 7c0 1.4.74 2.62 1.83 3.33L7 17h10l-1.83-6.67A4.99 4.99 0 0 0 17 7c0-2.76-2.24-5-5-5z"/>
+        </svg>
+        <p class="priority-text">Proteger a natureza e garantir a sustentabilidade do planeta.</p>
+      </article>
+
+      <!-- Novos cards para ajudar a periferia/favelas -->
+
+      <article class="priority-card" tabindex="0" data-title="Apoio à Educação nas Favelas" data-content="Investir em escolas, bibliotecas e programas educacionais para jovens e crianças de favelas, garantindo acesso à educação de qualidade e oportunidades para o futuro. Projetos: Bolsas de estudo, reforço escolar e cursos técnicos.">
+        <svg class="priority-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3L2 9l10 6 10-6-10-6zm0 12l-7-4.2V19h14v-8.2L12 15z"/>
+        </svg>
+        <p class="priority-text">Investir em educação de qualidade nas favelas e periferias.</p>
+      </article>
+
+      <article class="priority-card" tabindex="0" data-title="Geração de Emprego e Renda" data-content="Criar programas para geração de empregos, empreendedorismo e capacitação profissional para moradores de áreas vulneráveis, promovendo independência econômica e dignidade. Projetos: Oficinas, microcrédito e feiras de empreendedorismo.">
+        <svg class="priority-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 4h16v2H4V4zm1 4h14v14H5V8zm7 1a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/>
+        </svg>
+        <p class="priority-text">Criar empregos e capacitação profissional para a periferia.</p>
+      </article>
+
+      <article class="priority-card" tabindex="0" data-title="Habitação Digna para Todos" data-content="Garantir moradia segura, acessível e adequada para famílias em situação de vulnerabilidade, combatendo o déficit habitacional e promovendo comunidades sustentáveis. Projetos: Construção de casas populares e regularização fundiária.">
+        <svg class="priority-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3L2 12h3v7h6v-5h2v5h6v-7h3L12 3z"/>
+        </svg>
+        <p class="priority-text">Garantir moradia digna e segura para todos.</p>
+      </article>
+
+      <article class="priority-card" tabindex="0" data-title="Acesso à Água Potável e Saneamento" data-content="Fornecer acesso universal à água potável e saneamento básico em comunidades carentes para melhorar a saúde pública e qualidade de vida. Projetos: Poços artesianos, sistemas de tratamento e educação sanitária.">
+        <svg class="priority-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3C7 8 7 14 7 16c0 3 5 5 5 5s5-2 5-5c0-2-0-8-5-13z"/>
+        </svg>
+        <p class="priority-text">Garantir água potável e saneamento básico para todos.</p>
+      </article>
+
+      <article class="priority-card" tabindex="0" data-title="Inclusão Digital e Tecnológica" data-content="Levar acesso à internet, computadores e cursos de tecnologia para comunidades carentes, reduzindo a desigualdade digital e ampliando oportunidades. Projetos: Centros comunitários de tecnologia, cursos gratuitos e doações de equipamentos.">
+        <svg class="priority-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 5h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/>
+        </svg>
+        <p class="priority-text">Promover inclusão digital e acesso à tecnologia.</p>
+      </article>
+
+    </section>
+
+    <section id="sobre" style="margin-top: 4rem; max-width: 600px; margin-left:auto; margin-right:auto; font-size: 1rem; color: #a0b8c1; line-height: 1.6;">
+      <h2 style="color:#64ffda; font-family: 'Poppins', sans-serif; margin-bottom: 1rem;">Sobre este projeto</h2>
+      <p>Este site apresenta uma visão das prioridades que eu teria se fosse Deus, destacando valores sociais, ambientais e humanos. O objetivo é inspirar reflexão sobre o que realmente importa para um mundo melhor e mais justo.</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 - Se Eu Fosse Deus. Todos os direitos reservados.
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-content" tabindex="-1">
+    <div class="modal">
+      <button class="modal-close" aria-label="Fechar modal">&times;</button>
+      <h3 id="modal-title"></h3>
+      <p id="modal-content"></p>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.priority-card');
+    const modalOverlay = document.querySelector('.modal-overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const modalContent = document.getElementById('modal-content');
+    const modalCloseBtn = document.querySelector('.modal-close');
+
+    function openModal(title, content) {
+      modalTitle.textContent = title;
+      modalContent.textContent = content;
+      modalOverlay.classList.add('active');
+      modalOverlay.focus();
+      document.body.style.overflow = 'hidden'; // trava scroll do fundo
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const title = card.getAttribute('data-title');
+        const content = card.getAttribute('data-content');
+        openModal(title, content);
+      });
+
+      // Acessibilidade: abrir modal ao focar + Enter/Space
+      card.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const title = card.getAttribute('data-title');
+          const content = card.getAttribute('data-content');
+          openModal(title, content);
+        }
+      });
+    });
+
+    modalCloseBtn.addEventListener('click', closeModal);
+
+    // Fechar modal clicando fora do conteúdo
+    modalOverlay.addEventListener('click', (e) => {
+      if(e.target === modalOverlay) {
+        closeModal();
+      }
+    });
+
+    // Fechar modal com ESC
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
